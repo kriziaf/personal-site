@@ -1,0 +1,22 @@
+{
+  "v": 3,
+  "createdOnFiles": { "v": 1, "at": "2026-09-18T05:52:49Z" },
+  "title": "Krizia — Personal Site v1.1",
+  "launch": { "view": "focused", "file": "Main.dc.html" },
+  "pages": [],
+  "boards": {
+    "Main.dc.html": { "x": 0, "y": 0, "w": 1280, "h": 2900, "expand": "fill" },
+    "Experiments.dc.html": { "x": 1400, "y": 0, "w": 1280, "h": 1200, "expand": "fill" }
+  },
+  "order": ["Main.dc.html", "Experiments.dc.html"],
+  "notes": {},
+  "designSystems": [
+    {
+      "title": "Editorial",
+      "namespace": "editorial",
+      "artifact": "https://claude.ai/code/artifact/5ba9d2e0-ffb5-4e3e-8b9a-1156f8282645",
+      "version": null,
+      "copiedAt": "2026-09-18T05:52:49Z"
+    }
+  ]
+}
