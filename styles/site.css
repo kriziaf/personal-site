@@ -1,5 +1,6 @@
 /* Shared stylesheet for every page. Tokens come from tokens.css (Editorial). */
 @import "tokens.css";
+@import url("https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap");
 
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
@@ -65,3 +66,54 @@ main > .t-display:first-child { margin: var(--space-4) 0 var(--space-3); }
 .theme-toggle { font: inherit; font-size: var(--caption-size); font-weight: 500; text-transform: uppercase; letter-spacing: .06em; color: var(--ink); background: none; border: 1px solid var(--border-control); border-radius: var(--radius-md); padding: var(--space-1) var(--space-2); cursor: pointer; }
 .theme-toggle:hover { border-color: var(--accent); color: var(--accent); }
 .header-end { display: flex; align-items: center; gap: var(--space-3); flex-wrap: wrap; }
+
+/* ---- Editorial voice: serif italic + uppercase nav + dropdown + popovers + image strip ---- */
+.font-serif { font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; }
+.wordmark { font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; font-size: 20px; }
+.nav { gap: 32px; }
+.nav a { font-size: 13px; color: var(--ink); }
+.nav a:hover { color: var(--ink-muted); }
+
+/* Dropdown (CV under About) */
+.dropdown { position: relative; padding-bottom: var(--space-2); margin-bottom: calc(-1 * var(--space-2)); }
+.dropdown__menu { display: none; position: absolute; top: 100%; left: 0; min-width: 220px; background: var(--surface); border: 1px solid var(--border); padding: var(--space-2) 0; z-index: 20; }
+.dropdown:hover .dropdown__menu, .dropdown:focus-within .dropdown__menu { display: block; }
+.dropdown__menu a { display: block; padding: 10px var(--space-3); white-space: nowrap; text-transform: none; letter-spacing: normal; font-size: 13px; }
+.dropdown__menu a:hover { background: var(--surface-sunken); color: var(--ink); }
+
+/* Image strip */
+.strip { display: flex; border-bottom: 1px solid var(--border); }
+.strip__item { flex: 1; height: 150px; background: var(--surface-sunken) center / cover no-repeat; }
+.strip__item + .strip__item { border-left: 1px solid var(--surface); }
+
+/* Hero heading: serif italic + bold sans */
+.heading { font-size: var(--display-size); line-height: 1.1; margin: 0; }
+.heading .font-serif { font-size: var(--display-size); }
+.heading b { font-weight: 700; letter-spacing: -0.01em; }
+.heading .heading__2 { margin-left: var(--space-3); }
+.lead-row { font-size: 36px; line-height: 1.25; max-width: 28em; }
+.eyebrow { font-size: 13px; font-weight: 500; text-transform: uppercase; letter-spacing: .06em; color: var(--ink-muted); }
+.about-rows { display: flex; flex-direction: column; gap: 40px; max-width: 900px; }
+.about-rows .row { border-bottom: 0; padding: 0; grid-template-columns: 200px 1fr; gap: var(--space-4); }
+.about-rows .row + .row { border-top: 1px solid var(--border); padding-top: 40px; }
+.about-rows .row__label { font-size: 13px; font-weight: 500; text-transform: uppercase; letter-spacing: .06em; }
+.page-top { padding: 96px 0 var(--space-4); display: flex; flex-direction: column; gap: 56px; }
+
+/* Hover popovers */
+.pop { position: relative; cursor: help; padding-bottom: 4px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='6' viewBox='0 0 8 6'%3E%3Cpath d='M0 3 Q2 0 4 3 T8 3' fill='none' stroke='%23b45309' stroke-width='1'/%3E%3C/svg%3E") repeat-x 0 100% / 8px 6px; }
+.pop__box { display: none; position: absolute; bottom: calc(100% + 12px); left: 0; width: 320px; background: var(--ink); color: var(--surface); font-size: 13px; line-height: 20px; font-weight: 400; padding: var(--space-3); z-index: 10; }
+.pop__box--img { width: 260px; height: 170px; padding: 0; background: var(--surface-sunken) center / cover no-repeat; border: 1px solid var(--border); }
+.pop:hover .pop__box, .pop:focus .pop__box { display: block; }
+
+.footer-credit { font-size: 11px; font-style: italic; margin-top: var(--space-1); }
+
+@media (max-width: 640px) {
+  .nav { gap: var(--space-3); }
+  .strip { flex-wrap: wrap; } .strip__item { flex: 1 1 50%; height: 110px; }
+  .heading, .heading .font-serif { font-size: 32px; }
+  .heading .heading__2 { margin-left: 0; display: block; margin-top: 4px; }
+  .lead-row { font-size: 24px; line-height: 1.35; }
+  .about-rows .row { grid-template-columns: 1fr; gap: var(--space-1); }
+  .page-top { padding-top: var(--space-4); }
+  .pop__box { width: 220px; } .pop__box--img { width: 200px; }
+}
