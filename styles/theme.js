@@ -1,6 +1,7 @@
 // Theme toggle: system default, overridden by a saved choice.
 (function () {
-  var root = document.documentElement, saved = localStorage.getItem('theme');
+  var root = document.documentElement, saved = null;
+  try { saved = localStorage.getItem('theme'); } catch (e) {}
   if (saved) root.setAttribute('data-theme', saved);
   document.addEventListener('DOMContentLoaded', function () {
     var btn = document.getElementById('theme-toggle');
@@ -9,7 +10,7 @@
     function sync() { btn.setAttribute('aria-pressed', current() === 'dark'); btn.textContent = current() === 'dark' ? 'Light' : 'Dark'; }
     btn.addEventListener('click', function () {
       var next = current() === 'dark' ? 'light' : 'dark';
-      root.setAttribute('data-theme', next); localStorage.setItem('theme', next); sync();
+      root.setAttribute('data-theme', next); try { localStorage.setItem('theme', next); } catch (e) {} sync();
     });
     sync();
   });
