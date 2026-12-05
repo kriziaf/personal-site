@@ -1,0 +1,58 @@
+/* Generated from references/ds/editorial/tokens.json — Editorial v1 */
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap");
+
+:root {
+  --surface: #ffffff;
+  --surface-raised: #fafafa;
+  --surface-sunken: #f2f2f4;
+  --border: #e4e4e7;
+  --border-control: #8a8a94;
+  --ink: #14141a;
+  --ink-muted: #6b6b76;
+  --ink-dim: #a0a0ab;
+  --accent: #b45309;
+  --accent-ink: #ffffff;
+
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --display-size: 48px; --display-lh: 52px; --display-weight: 600; --display-tracking: -0.02em;
+  --h1-size: 32px; --h1-lh: 40px; --h1-weight: 600; --h1-tracking: -0.01em;
+  --h2-size: 24px; --h2-lh: 32px; --h2-weight: 600; --h2-tracking: normal;
+  --h3-size: 18px; --h3-lh: 28px; --h3-weight: 500; --h3-tracking: normal;
+  --body-lg-size: 16px; --body-lg-lh: 26px; --body-lg-weight: 400; --body-lg-tracking: normal;
+  --body-size: 14px; --body-lh: 22px; --body-weight: 400; --body-tracking: normal;
+  --caption-size: 12px; --caption-lh: 18px; --caption-weight: 500; --caption-tracking: normal;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 16px;
+  --space-4: 24px;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 12px;
+}
+
+:root[data-theme="dark"] {
+  --surface: #0d0d11;
+  --surface-raised: #17171c;
+  --surface-sunken: #1e1e24;
+  --border: #2a2a31;
+  --border-control: #7c7c86;
+  --ink: #f2f2f4;
+  --ink-muted: #9a9aa5;
+  --ink-dim: #6b6b76;
+  --accent: #f59e0b;
+  --accent-ink: #14141a;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --surface: #0d0d11;
+    --surface-raised: #17171c;
+    --surface-sunken: #1e1e24;
+    --border: #2a2a31;
+    --border-control: #7c7c86;
+    --ink: #f2f2f4;
+    --ink-muted: #9a9aa5;
+    --ink-dim: #6b6b76;
+    --accent: #f59e0b;
+    --accent-ink: #14141a;
+  }
+}
