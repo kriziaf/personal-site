@@ -118,3 +118,6 @@ main > .t-display:first-child { margin: var(--space-4) 0 var(--space-3); }
   .pop__box { width: 220px; } .pop__box--img { width: 200px; }
 }
 .section-title + .t-lead { margin: var(--space-3) 0; }
+
+/* 48px between sections */
+.section-title { margin-top: 48px; }
